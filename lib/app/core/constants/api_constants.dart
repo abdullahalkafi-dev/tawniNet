@@ -5,16 +5,16 @@ class ApiConstants {
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
     // Production (Cloud Server):
-    defaultValue: 'https://tarikappapi.joura.info/api/v1',
+    defaultValue: 'https://api-3awninet.riadthreads.com/api/v1',
   );
 
-  /// Extract host from baseUrl (e.g., 'tarikappapi.joura.info')
+  /// Extract host from baseUrl (e.g., 'api-3awninet.riadthreads.com')
   static String get serverHost {
     try {
       final uri = Uri.parse(baseUrl);
-      return uri.host.isNotEmpty ? uri.host : 'tarikappapi.joura.info';
+      return uri.host.isNotEmpty ? uri.host : 'api-3awninet.riadthreads.com';
     } catch (_) {
-      return 'tarikappapi.joura.info';
+      return 'api-3awninet.riadthreads.com';
     }
   }
 
@@ -44,7 +44,7 @@ class ApiConstants {
 
     if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
       final host = serverHost;
-      final isProd = host.contains('joura.info');
+      final isProd = baseUrl.startsWith('https://');
       var updated = trimmed
           .replaceAll('://localhost:5000', '://$host')
           .replaceAll('://localhost:9004', '://$host')
