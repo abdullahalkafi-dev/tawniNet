@@ -40,7 +40,11 @@ class HomeHeader extends GetView<HomeController> {
               );
               if (picked != null) {
                 try {
-                  await auth.updateProfile({'address': picked.address});
+                  await auth.updateProfile({
+                    'address': picked.address,
+                    'latitude': picked.latitude,
+                    'longitude': picked.longitude,
+                  });
                   AppSnackbar.showSuccess('ui_address_updated_successfully'.tr);
                 } catch (_) {}
               }

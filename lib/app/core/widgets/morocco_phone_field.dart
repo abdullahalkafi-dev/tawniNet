@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../values/app_colors.dart';
 import '../values/app_styles.dart';
 import 'package:get/get.dart';
+import '../utils/morocco_phone_helper.dart';
 
 class MoroccoPhoneField extends StatelessWidget {
   final TextEditingController controller;
@@ -20,11 +21,15 @@ class MoroccoPhoneField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return Obx(() => _field(context, MoroccoPhoneHelper.dialCode.value == '+44'));
+  }
+
+  Widget _field(BuildContext context, bool uk) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          label ?? 'ui_moroccan_mobile_phone'.tr,
+          uk ? 'ui_phone_number'.tr : (label ?? 'ui_moroccan_mobile_phone'.tr),
           style: AppStyles.bodyMediumOf(context).copyWith(
             fontWeight: FontWeight.w600,
           ),
@@ -41,8 +46,10 @@ class MoroccoPhoneField extends StatelessWidget {
           ),
           child: Row(
             children: [
-              // 🇲🇦 Country Code Badge
-              Container(
+              // Country code: tap to switch between Morocco and the UK
+              GestureDetector(
+                onTap: () => MoroccoPhoneHelper.dialCode.value = uk ? '+212' : '+44',
+                child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                 decoration: BoxDecoration(
                   color: context.cardColor.withValues(alpha: 0.4),
@@ -54,17 +61,18 @@ class MoroccoPhoneField extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('🇲🇦', style: TextStyle(fontSize: 22)),
+                    Text(uk ? '🇬🇧' : '🇲🇦', style: const TextStyle(fontSize: 22)),
                     const SizedBox(width: 8),
                     Text(
-                      '+212',
+                      uk ? '+44' : '+212',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 15,
                         color: context.textPrimaryColor,
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const Icon(Icons.arrow_drop_down, size: 18),
+                    const SizedBox(width: 4),
                     Container(
                       width: 1,
                       height: 22,
@@ -72,6 +80,7 @@ class MoroccoPhoneField extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
               ),
               // Phone Input Field
               Expanded(
@@ -89,7 +98,7 @@ class MoroccoPhoneField extends StatelessWidget {
                     letterSpacing: 1.2,
                   ),
                   decoration: InputDecoration(
-                    hintText: '6 12 34 56 78',
+                    hintText: uk ? '7700 900123' : '6 12 34 56 78',
                     hintStyle: AppStyles.bodyMedium.copyWith(
                       color: context.textHintColor,
                       letterSpacing: 1.2,
@@ -121,7 +130,7 @@ class MoroccoPhoneField extends StatelessWidget {
             const Icon(Icons.mark_chat_unread_outlined, size: 13, color: AppColors.primary),
             const SizedBox(width: 5),
             Text(
-              'ui_whatsapp_otp_verification_06_07_mobile'.tr,
+              uk ? 'WhatsApp' : 'ui_whatsapp_otp_verification_06_07_mobile'.tr,
               style: TextStyle(fontSize: 12, color: context.textSecondaryColor),
             ),
           ],

@@ -269,7 +269,7 @@ class LocationController extends GetxController {
       await _saveLocation(
         latitude: center[0],
         longitude: center[1],
-        address: '$name, Morocco',
+        address: name == 'London' ? 'London, United Kingdom' : '$name, Morocco',
       );
       try {
         await Get.find<AuthService>().getMe();

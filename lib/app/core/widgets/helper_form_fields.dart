@@ -7,7 +7,7 @@ import 'package:awnneaapp/app/core/values/app_styles.dart';
 const kMoroccanCities = [
   'Agadir', 'Al Hoceima', 'Asilah', 'Azrou', 'Beni Mellal', 'Berkane', 'Berrechid', 'Casablanca',
   'Chefchaouen', 'Dakhla', 'El Jadida', 'Errachidia', 'Essaouira', 'Fes', 'Guelmim', 'Ifrane',
-  'Kenitra', 'Khemisset', 'Khouribga', 'Laayoune', 'Larache', 'Marrakech', 'Meknes', 'Mohammedia',
+  'Kenitra', 'Khemisset', 'Khouribga', 'Laayoune', 'Larache', 'London', 'Marrakech', 'Meknes', 'Mohammedia',
   'Nador', 'Ouarzazate', 'Oujda', 'Rabat', 'Safi', 'Sale', 'Settat', 'Sidi Kacem', 'Tangier',
   'Taza', 'Temara', 'Tetouan', 'Tiznit',
 ];
@@ -137,7 +137,7 @@ const kMoroccanCityCenters = <String, List<double>>{
   'Essaouira': [31.5085, -9.7595], 'Fes': [34.0331, -5.0003], 'Guelmim': [28.9870, -10.0574],
   'Ifrane': [33.5228, -5.1100], 'Kenitra': [34.2610, -6.5802], 'Khemisset': [33.8244, -6.0663],
   'Khouribga': [32.8811, -6.9063], 'Laayoune': [27.1253, -13.1625], 'Larache': [35.1932, -6.1557],
-  'Marrakech': [31.6295, -7.9811], 'Meknes': [33.8935, -5.5473], 'Mohammedia': [33.6866, -7.3830],
+  'London': [51.5074, -0.1278], 'Marrakech': [31.6295, -7.9811], 'Meknes': [33.8935, -5.5473], 'Mohammedia': [33.6866, -7.3830],
   'Nador': [35.1681, -2.9335], 'Ouarzazate': [30.9335, -6.9370], 'Oujda': [34.6814, -1.9086],
   'Rabat': [34.0209, -6.8416], 'Safi': [32.2994, -9.2372], 'Sale': [34.0531, -6.7985],
   'Settat': [33.0010, -7.6166], 'Sidi Kacem': [34.2214, -5.7070], 'Tangier': [35.7595, -5.8340],

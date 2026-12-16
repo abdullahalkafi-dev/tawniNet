@@ -350,7 +350,9 @@ class HelperJobDetailsView extends GetView<HelperHomeController> {
           const SizedBox(height: 8),
           _buildPaymentRow(
             context,
-            'job_platform_fee'.tr,
+            'job_platform_fee'.trParams({
+              'pct': feePct.toStringAsFixed(feePct % 1 == 0 ? 0 : 1),
+            }),
             '-MAD ${platformFee.toStringAsFixed(2)}',
             isNegative: true,
           ),

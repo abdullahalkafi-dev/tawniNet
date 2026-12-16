@@ -1,3 +1,4 @@
+import '../../../core/widgets/location_map_picker.dart';
 import 'package:awnneaapp/app/data/models/user_model.dart';
 import 'package:awnneaapp/app/services/api_client.dart';
 import 'package:awnneaapp/app/services/auth_service.dart';
@@ -88,6 +89,9 @@ class ProfileController extends GetxController {
     await fetchProfile();
   }
 
+  // Map point picked for the address, sent with the next save.
+  LocationPickResult? pickedPoint;
+
   // ─── Update Profile ─────────────────────────────────────
 
   Future<void> updateProfile({
@@ -110,6 +114,11 @@ class ProfileController extends GetxController {
           // Email is optional for clients — omit empty instead of sending "".
           if (trimmedEmail.isNotEmpty) 'email': trimmedEmail,
           if (newAddress != null) 'address': newAddress,
+          // The map point goes with the address, unless the text was edited afterwards.
+          if (pickedPoint != null && pickedPoint!.address.trim() == newAddress?.trim()) ...{
+            'latitude': pickedPoint!.latitude,
+            'longitude': pickedPoint!.longitude,
+          },
         },
       );
 

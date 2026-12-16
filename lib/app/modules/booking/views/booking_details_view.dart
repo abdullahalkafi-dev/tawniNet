@@ -582,6 +582,7 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
 
   Widget _buildJobDescription(BuildContext context, Booking booking) {
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: context.cardColor,
@@ -593,18 +594,20 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
         children: [
           Text('label_job_description'.tr, style: AppStyles.h2Of(context).copyWith(fontSize: 18)),
           const SizedBox(height: 12),
-          Text(
-            'label_tasks_required'.tr,
-            style: AppStyles.bodyLargeOf(context).copyWith(fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            booking.description,
-            style: AppStyles.bodyMediumOf(context).copyWith(
-              color: context.textSecondaryColor,
-              height: 1.5,
+          if (booking.description.trim().isNotEmpty) ...[
+            Text(
+              'label_tasks_required'.tr,
+              style: AppStyles.bodyLargeOf(context).copyWith(fontWeight: FontWeight.bold),
             ),
-          ),
+            const SizedBox(height: 8),
+            Text(
+              booking.description,
+              style: AppStyles.bodyMediumOf(context).copyWith(
+                color: context.textSecondaryColor,
+                height: 1.5,
+              ),
+            ),
+          ],
           if (booking.photos.isNotEmpty) ...[
             const SizedBox(height: 16),
             Text(
@@ -1048,7 +1051,8 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
           if (review.createdAt.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
-              AppDateTime.localizedDate(review.createdAt),
+              AppDateTime.localizedDate(
+                  DateTime.tryParse(review.createdAt)?.toLocal().toIso8601String() ?? review.createdAt),
               style: AppStyles.bodyMedium.copyWith(
                 fontSize: 12,
                 color: context.textHintColor,
@@ -1239,6 +1243,7 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
                                       // Close sheet first — never leave spinner stuck.
                                       if (dialogContext.mounted) {
                                         Navigator.of(dialogContext).pop();
+                                        if (mounted) _refresh(booking.id);
                                       }
                                     } else if (dialogContext.mounted) {
                                       setModalState(() {

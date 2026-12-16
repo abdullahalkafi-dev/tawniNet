@@ -4,9 +4,21 @@ class MoroccoPhoneHelper {
   static final RegExp mobileRegex = RegExp(r'^\+212[67]\d{8}$');
   static final RegExp rawInputRegex = RegExp(r'^(\+212|00212|0)?[67]\d{8}$');
 
+  static final RegExp ukMobileRegex = RegExp(r'^\+447\d{9}$');
+
+  /// Country code picked on the phone field: '+212' (default) or '+44' (testing).
+  static final dialCode = '+212'.obs;
+
   /// Normalizes any Moroccan phone input to standard international +2126XXXXXXXX or +2127XXXXXXXX
   static String normalize(String input) {
     String cleaned = input.trim().replaceAll(RegExp(r'[\s\-\(\)]'), '');
+
+    // UK: either typed in full, or a local number while +44 is selected.
+    if (cleaned.startsWith('0044')) cleaned = '+44${cleaned.substring(4)}';
+    if (dialCode.value == '+44' && !cleaned.startsWith('+')) {
+      cleaned = '+44${cleaned.replaceFirst(RegExp(r'^0'), '')}';
+    }
+    if (cleaned.startsWith('+44')) return cleaned.replaceFirst('+440', '+44');
 
     if (cleaned.startsWith('00212')) {
       cleaned = '+212${cleaned.substring(5)}';
@@ -23,7 +35,7 @@ class MoroccoPhoneHelper {
 
   /// Formats a phone number for user-friendly display: +212 6 12 34 56 78
   static String formatDisplay(String phone) {
-    final normalized = normalize(phone);
+    final normalized = phone.startsWith('+') ? phone : normalize(phone);
     if (normalized.length == 13 && normalized.startsWith('+212')) {
       final prefix = normalized.substring(0, 4); // +212
       final lead = normalized.substring(4, 5);   // 6 or 7
@@ -64,6 +76,9 @@ class MoroccoPhoneHelper {
     }
 
     final normalized = normalize(cleaned);
+    if (normalized.startsWith('+44')) {
+      return ukMobileRegex.hasMatch(normalized) ? null : 'ui_enter_a_valid_uk_mobile_number'.tr;
+    }
     if (!mobileRegex.hasMatch(normalized)) {
       return 'ui_enter_a_valid_moroccan_mobile_number_e'.tr;
     }

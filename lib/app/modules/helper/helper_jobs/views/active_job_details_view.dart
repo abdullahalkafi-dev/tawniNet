@@ -599,13 +599,15 @@ class _ActiveJobDetailsViewState extends State<ActiveJobDetailsView> {
         children: [
           Text('label_job_description'.tr, style: AppStyles.h2Of(context).copyWith(fontSize: 16)),
           const SizedBox(height: 12),
-          Text('label_tasks_required'.tr,
-              style: AppStyles.bodyLargeOf(context).copyWith(fontWeight: FontWeight.bold, fontSize: 14)),
-          const SizedBox(height: 8),
-          Text(
-            job['description']?.toString() ?? '',
-            style: AppStyles.bodyMediumOf(context).copyWith(height: 1.5, color: context.textSecondaryColor),
-          ),
+          if ((job['description']?.toString().trim() ?? '').isNotEmpty) ...[
+            Text('label_tasks_required'.tr,
+                style: AppStyles.bodyLargeOf(context).copyWith(fontWeight: FontWeight.bold, fontSize: 14)),
+            const SizedBox(height: 8),
+            Text(
+              job['description']?.toString() ?? '',
+              style: AppStyles.bodyMediumOf(context).copyWith(height: 1.5, color: context.textSecondaryColor),
+            ),
+          ],
           if (photos.isNotEmpty) ...[
             const SizedBox(height: 16),
             Text('label_photos'.tr, style: AppStyles.h2Of(context).copyWith(fontSize: 16)),

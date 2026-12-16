@@ -324,6 +324,7 @@ class _EditProfileViewState extends State<EditProfileView> {
                   if (picked != null) {
                     setDialogState(() {
                       addressController.text = picked.address;
+                      controller.pickedPoint = picked;
                     });
                   }
                 },
