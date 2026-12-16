@@ -96,7 +96,10 @@ class ConversationList extends StatelessWidget {
         primary: false,
         physics: AppAlwaysScrollPhysics,
         child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          constraints: BoxConstraints(
+            minWidth: constraints.maxWidth,
+            minHeight: constraints.maxHeight,
+          ),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 32),
             child: Column(
