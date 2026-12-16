@@ -26,8 +26,10 @@ class ResetPasswordView extends GetView<ResetPasswordController> {
         ],
       ),
       body: SafeArea(
-        child: Padding(
+        // Scrolls when the keyboard is open or the font is large.
+        child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 30),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [

@@ -99,7 +99,12 @@ class AuthService extends GetxService {
     if (!ready.isCompleted) ready.complete();
 
     // The session is definitively over (server refused the refresh token).
-    _api.onAuthFailed = () => logout(notifyServer: false);
+    // Late 401s from requests still in flight after a logout must not log out
+    // (and navigate) a second time.
+    _api.onAuthFailed = () {
+      if (!isLoggedIn.value) return;
+      logout(notifyServer: false);
+    };
     // Keep the live connection on the newest token.
     _api.onTokenRefreshed = (token) {
       try {

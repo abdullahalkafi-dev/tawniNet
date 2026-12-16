@@ -249,7 +249,7 @@ class _RateClientViewState extends State<RateClientView> {
                   ),
                   child: Text(
                     'status_completed'.tr,
-                    style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                    style: TextStyle(color: AppColors.onPrimary, fontSize: 12, fontWeight: FontWeight.bold),
                   ),
                 ),
               ],

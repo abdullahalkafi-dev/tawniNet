@@ -4,6 +4,8 @@ class AppColors {
   AppColors._();
 
   static const Color primary = Color(0xFF71D6C2);
+  /// Text/icons on top of [primary]. White on this light teal is only ~1.7:1.
+  static const Color onPrimary = Color(0xFF0F3D35);
   static const Color secondary = Color(0xFF2C3E50);
   static const Color background = Color(0xFFF8F9FA);
   static const Color surface = Colors.white;

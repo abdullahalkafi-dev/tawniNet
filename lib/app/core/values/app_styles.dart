@@ -38,7 +38,7 @@ class AppStyles {
   static TextStyle get buttonText => GoogleFonts.inter(
         fontSize: 16,
         fontWeight: FontWeight.w600,
-        color: Colors.white,
+        color: AppColors.onPrimary,
       );
 
   // Dynamic context-aware text styles

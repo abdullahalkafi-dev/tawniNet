@@ -106,10 +106,17 @@ class LanguageChips extends StatelessWidget {
           children: kHelperLanguageOptions.entries.map((e) {
             final on = selected.contains(e.key);
             return FilterChip(
-              label: Text(e.value.tr),
+              label: Text(
+                e.value.tr,
+                style: TextStyle(
+                  color: on ? AppColors.onPrimary : context.textPrimaryColor,
+                  fontWeight: on ? FontWeight.w600 : FontWeight.w500,
+                ),
+              ),
               selected: on,
-              showCheckmark: false,
-              selectedColor: AppColors.primary.withValues(alpha: 0.18),
+              showCheckmark: true,
+              checkmarkColor: AppColors.onPrimary,
+              selectedColor: AppColors.primary,
               side: BorderSide(color: on ? AppColors.primary : context.borderSubtle),
               onSelected: (v) => onToggle(e.key, v),
             );

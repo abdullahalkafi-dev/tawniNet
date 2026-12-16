@@ -166,7 +166,7 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
                   ),
                   child: Text(
                     'booking_retry'.tr,
-                    style: const TextStyle(color: Colors.white),
+                    style: TextStyle(color: AppColors.onPrimary),
                   ),
                 ),
               ],
@@ -282,7 +282,7 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
                   'booking_track_helper'.tr,
                   AppColors.primary,
                   () => _openTracking(booking),
-                  icon: const Icon(Icons.near_me_rounded, color: Colors.white, size: 20),
+                  icon: Icon(Icons.near_me_rounded, color: AppColors.onPrimary, size: 20),
                 ),
                 const SizedBox(height: 16),
               ],
@@ -532,7 +532,7 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.chat_bubble_outline, color: Colors.white, size: 14),
+              Icon(Icons.chat_bubble_outline, color: AppColors.onPrimary, size: 14),
               const SizedBox(width: 6),
               Text(
                 canChat ? 'btn_chat'.tr : 'job_no_helper_yet'.tr,
@@ -755,7 +755,7 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
               label: Text(
                 'ui_track_helper_live_on_map'.tr,
                 style: TextStyle(
-                  color: Colors.white,
+                  color: AppColors.onPrimary,
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
                 ),

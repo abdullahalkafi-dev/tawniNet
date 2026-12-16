@@ -324,7 +324,8 @@ class BookingView extends GetView<BookingController> {
                             : isOpen
                                 ? Colors.blueGrey
                                 : AppColors.primary,
-                        foregroundColor: Colors.white,
+                        foregroundColor:
+                            (isUnpaid || isOpen) ? Colors.white : AppColors.onPrimary,
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         elevation: 0,
                         shape: RoundedRectangleBorder(

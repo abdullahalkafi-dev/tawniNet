@@ -57,7 +57,7 @@ class ForceUpdateView extends StatelessWidget {
                       onPressed: _openStore,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
-                        foregroundColor: Colors.white,
+                        foregroundColor: AppColors.onPrimary,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                       ),
                       child: Text('update_required_button'.tr),

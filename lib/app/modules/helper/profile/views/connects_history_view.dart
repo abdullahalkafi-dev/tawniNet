@@ -172,7 +172,7 @@ class _ConnectsHistoryViewState extends State<ConnectsHistoryView> {
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                           ),
-                          child: Text('connects_buy'.tr, style: const TextStyle(color: Colors.white, fontSize: 12)),
+                          child: Text('connects_buy'.tr, style: TextStyle(color: AppColors.onPrimary, fontSize: 12)),
                         ),
                       ],
                     ),

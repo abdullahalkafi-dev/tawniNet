@@ -26,8 +26,13 @@ class LocationAllowView extends GetView<LocationController> {
       },
       child: Scaffold(
         body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 30),
+        // Fills the screen on normal phones, scrolls on small ones / big fonts.
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 30),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: IntrinsicHeight(
           child: Column(
             children: [
               const Spacer(flex: 3),
@@ -72,10 +77,10 @@ class LocationAllowView extends GetView<LocationController> {
                         height: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: AppColors.onPrimary,
                         ),
                       )
-                    : const Icon(Icons.send, color: Colors.white, size: 20),
+                    : const Icon(Icons.send, color: AppColors.onPrimary, size: 20),
               )),
               const SizedBox(height: 16),
               GestureDetector(
@@ -83,15 +88,22 @@ class LocationAllowView extends GetView<LocationController> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      'location_manual'.tr,
-                      style: AppStyles.bodyLarge.copyWith(
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.w600,
+                    Flexible(
+                      child: Text(
+                        'location_manual'.tr,
+                        textAlign: TextAlign.center,
+                        style: AppStyles.bodyLarge.copyWith(
+                          color: context.isDarkMode
+                              ? AppColors.primary
+                              : const Color(0xFF157A68),
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 8),
-                    const Icon(Icons.arrow_forward, color: AppColors.primary, size: 18),
+                    Icon(Icons.arrow_forward,
+                        color: context.isDarkMode ? AppColors.primary : const Color(0xFF157A68),
+                        size: 18),
                   ],
                 ),
               ),
@@ -99,9 +111,12 @@ class LocationAllowView extends GetView<LocationController> {
               const SizedBox(height: 40),
             ],
           ),
+              ),
+            ),
+          ),
         ),
       ),
-    ),
+      ),
     );
   }
 }

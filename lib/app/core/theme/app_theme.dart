@@ -15,7 +15,7 @@ class AppTheme {
         surface: AppColors.surface,
         background: AppColors.background,
         error: AppColors.error,
-        onPrimary: Colors.white,
+        onPrimary: AppColors.onPrimary,
         onSecondary: Colors.white,
         onSurface: AppColors.textPrimary,
         onBackground: AppColors.textPrimary,
@@ -56,7 +56,7 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.onPrimary,
           textStyle: AppStyles.buttonText,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           shape: RoundedRectangleBorder(
@@ -83,7 +83,7 @@ class AppTheme {
         surface: AppColors.darkSurface,
         background: AppColors.darkBackground,
         error: AppColors.error,
-        onPrimary: Colors.white,
+        onPrimary: AppColors.onPrimary,
         onSecondary: Colors.white,
         onSurface: AppColors.darkTextPrimary,
         onBackground: AppColors.darkTextPrimary,
@@ -128,7 +128,7 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.onPrimary,
           textStyle: AppStyles.buttonText,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           shape: RoundedRectangleBorder(

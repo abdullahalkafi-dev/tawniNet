@@ -465,8 +465,7 @@ const Map<String, String> esES = {
 
   // ─── Helper Profile Tab ────────────────────────────────
   "helper_earning": "Ganancias",
-  "helper_buy_connects": "Comprar Connects",
-
+  "helper_buy_connects": "Recargar cartera",
   // ─── Earning ───────────────────────────────────────────
   "earning_title": "Ganancias",
   "earning_revenue": "Ingresos",
@@ -495,18 +494,18 @@ const Map<String, String> esES = {
   "earning_total": "Ganancias totales",
 
   // ─── Connects ──────────────────────────────────────────
-  "connects_title": "Connects",
+  "connects_title": "Cartera",
   "connects_balance": "Saldo disponible ",
   "connects_view_details": "Ver detalles",
-  "connects_buy": "Comprar Connects",
-  "connects_no_history": "No hay transacciones de Connects.",
+  "connects_buy": "Recargar cartera",
+  "connects_no_history": "Sin movimientos en la cartera.",
   "connects_recharge_history": "Historial de recargas",
   "connects_recharge": "Recarga del monedero",
   "connects_no_recharges": "Aún no hay recargas.",
   "connects_my_balance": "Mi saldo",
-  "connects_select_amount": "Elige la cantidad que quieres comprar",
-  "connects_new_balance": "Tu nuevo saldo de Connects será",
-  "connects_purchased": "Connects comprados correctamente",
+  "connects_select_amount": "Elige el importe a añadir",
+  "connects_new_balance": "Tu nuevo saldo será",
+  "connects_purchased": "Cartera recargada con éxito",
   "connects_success": "Éxito",
 
   // ─── Add Card ──────────────────────────────────────────
@@ -668,7 +667,7 @@ const Map<String, String> esES = {
   "ui_support_is_unavailable_right_now": "El soporte no está disponible ahora mismo.",
   "ui_no_helpers_found_in_this_category": "No hay ayudantes en esta categoría",
   "ui_payment_failed": "Pago fallido",
-  "ui_you_can_try_again_later_from_buy": "Puedes volver a intentarlo más tarde desde «Comprar Connects» o «Mis reservas».",
+  "ui_you_can_try_again_later_from_buy": "Puedes intentarlo de nuevo más tarde desde Cartera o Mis reservas.",
   "ui_payment_cancelled": "Pago cancelado",
   "ui_could_not_update_payment": "No se pudo actualizar el pago",
   "ui_cancel_payment": "¿Cancelar el pago?",
@@ -900,7 +899,7 @@ const Map<String, String> esES = {
   "ui_service_payment": "Pago del servicio",
   "ui_payment_failed_please_try_again": "El pago falló. Inténtalo de nuevo.",
   "ui_checkout_closed_payment_was_not_completed": "Se cerró la página de pago. El pago no se completó.",
-  "ui_your_wallet_will_not_be_charged_you": "No se cobrará nada a tu monedero. Puedes comprar Connects más tarde.",
+  "ui_your_wallet_will_not_be_charged_you": "No se cobrará tu cartera. Puedes recargarla más tarde.",
   "ui_you_can_complete_this_payment_later_from": "Puedes completar este pago más tarde desde «Mis reservas».",
   "ui_verification_was_not_approved": "La verificación no fue aprobada",
   "ui_your_review_appeal_has_been_submitted_to": "Tu solicitud de revisión se ha enviado al equipo de cumplimiento. Te avisaremos cuando haya una decisión.",
@@ -993,4 +992,7 @@ const Map<String, String> esES = {
   "ui_failed_to_upload_some_images": "No se pudieron subir @failed de @total imagen(es).",
   "ui_max_images_allowed": "Máximo @max imágenes",
   "ui_failed_to_upload_some_images_retry": "No se pudieron subir @failed de @total imagen(es). Quita las fotos fallidas o inténtalo de nuevo.",
+  "chat_copied": "Mensaje copiado",
+  "label_work_samples": "Trabajos realizados",
+  "ui_no_work_samples_yet": "Aún no hay trabajos añadidos",
 };

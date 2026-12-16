@@ -23,7 +23,7 @@ class QuickActions extends GetView<HomeController> {
                   ? AppColors.primary.withValues(alpha: 0.15)
                   : const Color(0xFFE5F7F5),
               iconBgColor: AppColors.primary,
-              iconColorOverride: Colors.white,
+              iconColorOverride: AppColors.onPrimary,
               titleColor: context.isDarkMode ? AppColors.primary : const Color(0xFF5AB9A7),
             ),
           ),

@@ -465,8 +465,7 @@ const Map<String, String> enUS = {
 
   // ─── Helper Profile Tab ────────────────────────────────
   "helper_earning": "Earning",
-  "helper_buy_connects": "Buy Connects",
-
+  "helper_buy_connects": "Top up wallet",
   // ─── Earning ───────────────────────────────────────────
   "earning_title": "Earning",
   "earning_revenue": "Revenue",
@@ -495,18 +494,18 @@ const Map<String, String> enUS = {
   "earning_total": "Total Earnings",
 
   // ─── Connects ──────────────────────────────────────────
-  "connects_title": "Connects",
+  "connects_title": "Wallet",
   "connects_balance": "Available Balance ",
   "connects_view_details": "View details",
-  "connects_buy": "Buy Connects",
-  "connects_no_history": "No Connects transactions.",
+  "connects_buy": "Top up wallet",
+  "connects_no_history": "No wallet transactions.",
   "connects_recharge_history": "Recharge History",
   "connects_recharge": "Wallet recharge",
   "connects_no_recharges": "No recharges yet.",
   "connects_my_balance": "My balance",
-  "connects_select_amount": "Select the amount to buy",
-  "connects_new_balance": "Your new Connects balance will be",
-  "connects_purchased": "Connects purchased successfully",
+  "connects_select_amount": "Select the amount to add",
+  "connects_new_balance": "Your new wallet balance will be",
+  "connects_purchased": "Wallet topped up successfully",
   "connects_success": "Success",
 
   // ─── Add Card ──────────────────────────────────────────
@@ -668,7 +667,7 @@ const Map<String, String> enUS = {
   "ui_support_is_unavailable_right_now": "Support is unavailable right now.",
   "ui_no_helpers_found_in_this_category": "No helpers found in this category",
   "ui_payment_failed": "Payment failed",
-  "ui_you_can_try_again_later_from_buy": "You can try again later from Buy Connects or My Bookings.",
+  "ui_you_can_try_again_later_from_buy": "You can try again later from Wallet or My Bookings.",
   "ui_payment_cancelled": "Payment cancelled",
   "ui_could_not_update_payment": "Could not update payment",
   "ui_cancel_payment": "Cancel payment?",
@@ -893,7 +892,7 @@ const Map<String, String> enUS = {
   "ui_service_payment": "Service Payment",
   "ui_payment_failed_please_try_again": "Payment failed. Please try again.",
   "ui_checkout_closed_payment_was_not_completed": "Checkout closed. Payment was not completed.",
-  "ui_your_wallet_will_not_be_charged_you": "Your wallet will not be charged. You can buy connects again later.",
+  "ui_your_wallet_will_not_be_charged_you": "Your wallet will not be charged. You can top up again later.",
   "ui_you_can_complete_this_payment_later_from": "You can complete this payment later from My Bookings.",
   "ui_verification_was_not_approved": "Verification was not approved",
   "ui_your_review_appeal_has_been_submitted_to": "Your review appeal has been submitted to the compliance team. We will notify you once a decision is finalized.",
@@ -993,4 +992,7 @@ const Map<String, String> enUS = {
   "ui_failed_to_upload_some_images": "Failed to upload @failed of @total image(s).",
   "ui_max_images_allowed": "Maximum @max images allowed",
   "ui_failed_to_upload_some_images_retry": "Failed to upload @failed of @total image(s). Remove failed photos or retry.",
+  "chat_copied": "Message copied",
+  "label_work_samples": "Work Samples",
+  "ui_no_work_samples_yet": "No work samples added yet",
 };

@@ -440,7 +440,7 @@ class _OfferFormBottomSheetState extends State<OfferFormBottomSheet> {
                 onPressed: (_isUploadingImages || _isSubmitting) ? null : _submitOffer,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
+                  foregroundColor: AppColors.onPrimary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),

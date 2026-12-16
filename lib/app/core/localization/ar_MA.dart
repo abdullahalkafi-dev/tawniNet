@@ -465,8 +465,7 @@ const Map<String, String> arMA = {
 
   // ─── Helper Profile Tab ────────────────────────────────
   "helper_earning": "الأرباح",
-  "helper_buy_connects": "شراء اتصالات",
-
+  "helper_buy_connects": "شحن المحفظة",
   // ─── Earning ───────────────────────────────────────────
   "earning_title": "الأرباح",
   "earning_revenue": "الإيرادات",
@@ -495,18 +494,18 @@ const Map<String, String> arMA = {
   "earning_total": "إجمالي الأرباح",
 
   // ─── Connects ──────────────────────────────────────────
-  "connects_title": "الاتصالات",
+  "connects_title": "المحفظة",
   "connects_balance": "الرصيد المتاح ",
   "connects_view_details": "شوف التفاصيل",
-  "connects_buy": "شراء اتصالات",
-  "connects_no_history": "ما كاينش سجل معاملات.",
+  "connects_buy": "شحن المحفظة",
+  "connects_no_history": "ما كاينش معاملات فالمحفظة.",
   "connects_recharge_history": "سجل التعبئة",
   "connects_recharge": "تعبئة المحفظة",
   "connects_no_recharges": "ما كاينش تعبئات بعد.",
   "connects_my_balance": "الرصيد ديالي",
-  "connects_select_amount": "اختار المبلغ",
+  "connects_select_amount": "اختار المبلغ اللي بغيتي تزيد",
   "connects_new_balance": "الرصيد الجديد ديالك غادي يكون",
-  "connects_purchased": "تم شراء الاتصالات بنجاح",
+  "connects_purchased": "تشحنات المحفظة بنجاح",
   "connects_success": "نجاح",
 
   // ─── Add Card ──────────────────────────────────────────
@@ -668,7 +667,7 @@ const Map<String, String> arMA = {
   "ui_support_is_unavailable_right_now": "الدعم ما متاحش دابا.",
   "ui_no_helpers_found_in_this_category": "ما كاين حتى مساعد فهاد الفئة",
   "ui_payment_failed": "الأداء ما نجحش",
-  "ui_you_can_try_again_later_from_buy": "تقدر تعاود من بعد من \"شري Connects\" ولا \"الحجوزات ديالي\".",
+  "ui_you_can_try_again_later_from_buy": "تقدر تعاود من بعد من \"المحفظة\" ولا \"الحجوزات ديالي\".",
   "ui_payment_cancelled": "الأداء تلغى",
   "ui_could_not_update_payment": "ما قدرناش نحدّثو الأداء",
   "ui_cancel_payment": "تلغي الأداء؟",
@@ -900,7 +899,7 @@ const Map<String, String> arMA = {
   "ui_service_payment": "أداء الخدمة",
   "ui_payment_failed_please_try_again": "الأداء ما نجحش. عاود جرب.",
   "ui_checkout_closed_payment_was_not_completed": "صفحة الأداء تسدات. الأداء ما كملش.",
-  "ui_your_wallet_will_not_be_charged_you": "المحفظة ديالك ما غاديش تنقص. تقدر تشري Connects من بعد.",
+  "ui_your_wallet_will_not_be_charged_you": "المحفظة ديالك ما غاديش تنقص. تقدر تشحنها من بعد.",
   "ui_you_can_complete_this_payment_later_from": "تقدر تكمل هاد الأداء من بعد من \"الحجوزات ديالي\".",
   "ui_verification_was_not_approved": "التحقق ما تقبلش",
   "ui_your_review_appeal_has_been_submitted_to": "طلب إعادة المراجعة ديالك تصيفط لفريق المطابقة. غادي نعلموك ملي يتخذ القرار.",
@@ -993,4 +992,7 @@ const Map<String, String> arMA = {
   "ui_failed_to_upload_some_images": "ما قدرناش نحمّلو @failed من @total صور.",
   "ui_max_images_allowed": "مسموح غير @max صور على الأكثر",
   "ui_failed_to_upload_some_images_retry": "ما قدرناش نحمّلو @failed من @total صور. حيد الصور اللي ما تحمّلاتش ولا عاود جرب.",
+  "chat_copied": "تنسخات الرسالة",
+  "label_work_samples": "نماذج من الأعمال",
+  "ui_no_work_samples_yet": "مازال ما تزادت حتى نماذج د الأعمال",
 };

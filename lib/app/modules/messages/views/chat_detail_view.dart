@@ -17,9 +17,12 @@ import 'package:awnneaapp/app/modules/messages/views/widgets/media_downloader.da
 import 'package:awnneaapp/app/services/auth_service.dart';
 import 'package:awnneaapp/app/services/role_service.dart';
 import 'package:awnneaapp/app/core/widgets/emoji_picker_panel.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:awnneaapp/app/core/utils/image_picker_errors.dart';
 
 /// The one chat screen, used by clients and helpers alike.
@@ -72,7 +75,9 @@ class _ChatDetailViewState extends State<ChatDetailView> {
   @override
   void dispose() {
     if (chat.id.isNotEmpty && Get.isRegistered<MessagesController>()) {
-      Get.find<MessagesController>().markConversationReadLocally(chat.id);
+      Get.find<MessagesController>()
+        ..markConversationReadLocally(chat.id)
+        ..refreshSoon();
     }
     Get.delete<ChatDetailController>();
     super.dispose();
@@ -124,25 +129,26 @@ class _ChatDetailViewState extends State<ChatDetailView> {
           ],
         ),
         actions: [
-          Obx(
-            () => PopupMenuButton<String>(
-              onSelected: (value) {
-                if (value == 'block') {
-                  chatController.setBlocked(!chatController.isBlocked.value);
-                } else if (value == 'report') {
-                  _showReportSheet();
-                }
-              },
-              itemBuilder: (_) => [
-                PopupMenuItem(
-                  value: 'block',
-                  child: Text(
-                    chatController.isBlocked.value ? 'chat_unblock'.tr : 'chat_block'.tr,
-                  ),
+          // Not wrapped in Obx: the items are built when the menu opens, so the
+          // block/unblock label is read then (an Obx with no reactive read
+          // during build throws "improper use of GetX").
+          PopupMenuButton<String>(
+            onSelected: (value) {
+              if (value == 'block') {
+                chatController.setBlocked(!chatController.isBlocked.value);
+              } else if (value == 'report') {
+                _showReportSheet();
+              }
+            },
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: 'block',
+                child: Text(
+                  chatController.isBlocked.value ? 'chat_unblock'.tr : 'chat_block'.tr,
                 ),
-                PopupMenuItem(value: 'report', child: Text('chat_report'.tr)),
-              ],
-            ),
+              ),
+              PopupMenuItem(value: 'report', child: Text('chat_report'.tr)),
+            ],
           ),
         ],
       ),
@@ -185,9 +191,29 @@ class _ChatDetailViewState extends State<ChatDetailView> {
 
           if (chatController.messages.isEmpty) {
             return Center(
-              child: Text(
-                'ui_no_messages_yet_say_hello'.tr,
-                style: AppStyles.bodyMedium.copyWith(color: context.textHintColor),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 32),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 72,
+                      height: 72,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.18),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.waving_hand_outlined,
+                          size: 32, color: AppColors.onPrimary),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'ui_no_messages_yet_say_hello'.tr,
+                      textAlign: TextAlign.center,
+                      style: AppStyles.bodyMedium.copyWith(color: context.textHintColor),
+                    ),
+                  ],
+                ),
               ),
             );
           }
@@ -217,17 +243,23 @@ class _ChatDetailViewState extends State<ChatDetailView> {
               final isSent = message.isSentByMe;
               final showSeparator = index == 0 ||
                   !_isSameDay(messages[index - 1].createdAt, message.createdAt);
+              // Messages in a row from the same person sit close together; only
+              // the last one of the run gets the avatar and the bubble "tail".
+              final joinedWithNext = index + 1 < messages.length &&
+                  _sameRun(message, messages[index + 1]);
 
+              final bubble = _buildMessageWidget(context, message, isSent,
+                  joinedWithNext: joinedWithNext);
               if (showSeparator) {
                 return Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     _buildDateSeparator(context, message.createdAt),
-                    _buildMessageWidget(context, message, isSent),
+                    bubble,
                   ],
                 );
               }
-              return _buildMessageWidget(context, message, isSent);
+              return bubble;
             },
           );
         }),
@@ -262,10 +294,12 @@ class _ChatDetailViewState extends State<ChatDetailView> {
                         child: Text(
                           'chat_new_messages'.trParams({'n': '$count'}),
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600),
+                              color: AppColors.onPrimary,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600),
                         ),
                       ),
-                    const Icon(Icons.arrow_downward, color: Colors.white, size: 16),
+                    const Icon(Icons.arrow_downward, color: AppColors.onPrimary, size: 16),
                   ],
                 ),
               ),
@@ -317,7 +351,7 @@ class _ChatDetailViewState extends State<ChatDetailView> {
     } else if (messageDate == today.subtract(const Duration(days: 1))) {
       label = 'label_yesterday'.tr;
     } else {
-      label = '${date.day}/${date.month}/${date.year}';
+      label = AppDateTime.localizedDate(AppDateTime.toIsoDate(date));
     }
 
     return Padding(
@@ -326,15 +360,13 @@ class _ChatDetailViewState extends State<ChatDetailView> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           decoration: BoxDecoration(
-            color: context.isDarkMode
-                ? AppColors.primary.withValues(alpha: 0.15)
-                : Colors.blue[50],
+            color: context.inputFillLight,
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
             label,
             style: AppStyles.bodyMedium.copyWith(
-              color: context.isDarkMode ? AppColors.primary : Colors.blue[300],
+              color: context.textPrimaryColor.withValues(alpha: 0.7),
               fontSize: 12,
             ),
           ),
@@ -343,19 +375,29 @@ class _ChatDetailViewState extends State<ChatDetailView> {
     );
   }
 
-  Widget _buildMessageWidget(BuildContext context, ChatMessage message, bool isSent) {
+  /// Widest a bubble may grow: leaves room for the other side and the avatar.
+  double _bubbleMaxWidth(BuildContext context) => MediaQuery.sizeOf(context).width * 0.74;
+
+  Widget _buildMessageWidget(
+    BuildContext context,
+    ChatMessage message,
+    bool isSent, {
+    bool joinedWithNext = false,
+  }) {
+    // The "tail" corner is only drawn on the last bubble of a run.
+    final tail = !joinedWithNext;
     final bubble = switch (message.type) {
-      'image' => _buildImageMessage(context, message, isSent),
-      'video' => _buildVideoMessage(context, message, isSent),
+      'image' => _buildImageMessage(context, message, isSent, tail: tail),
+      'video' => _buildVideoMessage(context, message, isSent, tail: tail),
       'offer' => _buildOfferMessage(context, message, isSent),
-      _ => _buildTextMessage(context, message, isSent),
+      _ => _buildTextMessage(context, message, isSent, tail: tail),
     };
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: EdgeInsets.only(bottom: joinedWithNext ? 3 : 12),
       child: Column(
         crossAxisAlignment: isSent ? CrossAxisAlignment.end : CrossAxisAlignment.start,
         children: [
-          _wrapRow(bubble, isSent),
+          _wrapRow(bubble, isSent, showAvatar: !joinedWithNext),
           if (isSent && message.delivery == MessageDelivery.failed)
             _buildFailedActions(context, message),
         ],
@@ -363,14 +405,17 @@ class _ChatDetailViewState extends State<ChatDetailView> {
     );
   }
 
-  /// Bubble + (for incoming messages) the sender's avatar.
-  Widget _wrapRow(Widget bubble, bool isSent) {
+  /// Bubble + (for incoming messages) the sender's avatar, shown once per run.
+  Widget _wrapRow(Widget bubble, bool isSent, {bool showAvatar = true}) {
     return Row(
       mainAxisAlignment: isSent ? MainAxisAlignment.end : MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         if (!isSent) ...[
-          AppAvatar(url: chat.image, name: chat.name, size: 32),
+          if (showAvatar)
+            AppAvatar(url: chat.image, name: chat.name, size: 32)
+          else
+            const SizedBox(width: 32),
           const SizedBox(width: 8),
         ],
         Flexible(child: bubble),
@@ -378,25 +423,49 @@ class _ChatDetailViewState extends State<ChatDetailView> {
     );
   }
 
-  BoxDecoration _bubbleDecoration(BuildContext context, bool isSent, {bool failed = false}) {
+  /// Two messages belong to the same visual run: same sender, same day, close in
+  /// time, plain bubbles (offers and failed sends stand on their own).
+  bool _sameRun(ChatMessage a, ChatMessage b) {
+    if (a.type == 'offer' || b.type == 'offer') return false;
+    if (a.delivery == MessageDelivery.failed || b.delivery == MessageDelivery.failed) {
+      return false;
+    }
+    if (a.isSentByMe != b.isSentByMe || a.senderId != b.senderId) return false;
+    if (!_isSameDay(a.createdAt, b.createdAt)) return false;
+    return b.createdAt.difference(a.createdAt).inMinutes.abs() < 5;
+  }
+
+  Color _bubbleColor(BuildContext context, bool isSent, bool failed) {
+    if (failed) return Colors.red.shade100;
+    return isSent ? AppColors.primary : context.inputFillLight;
+  }
+
+  /// Text/icon colour that reads on [_bubbleColor].
+  Color _bubbleFg(BuildContext context, bool isSent, bool failed) {
+    if (failed) return Colors.red.shade900;
+    return isSent ? AppColors.onPrimary : context.textPrimaryColor;
+  }
+
+  BoxDecoration _bubbleDecoration(BuildContext context, bool isSent,
+      {bool failed = false, bool tail = true}) {
+    const r = Radius.circular(16);
     return BoxDecoration(
-      color: failed
-          ? Colors.red.withValues(alpha: 0.55)
-          : isSent
-              ? AppColors.primary.withValues(alpha: 0.85)
-              : context.inputFillLight,
-      borderRadius: BorderRadius.only(
-        topLeft: const Radius.circular(16),
-        topRight: const Radius.circular(16),
-        bottomLeft: isSent ? const Radius.circular(16) : Radius.zero,
-        bottomRight: isSent ? Radius.zero : const Radius.circular(16),
+      color: _bubbleColor(context, isSent, failed),
+      // Directional so the tail flips with the language direction.
+      borderRadius: BorderRadiusDirectional.only(
+        topStart: r,
+        topEnd: r,
+        bottomStart: (isSent || !tail) ? r : Radius.zero,
+        bottomEnd: (!isSent || !tail) ? r : Radius.zero,
       ),
     );
   }
 
   /// Time + delivery marks: ⏱ sending, ✓ sent, ✓✓ read, ! failed.
   Widget _buildMeta(BuildContext context, ChatMessage message, bool isSent) {
-    final color = isSent ? Colors.white70 : context.textHintColor;
+    final failed = message.delivery == MessageDelivery.failed;
+    final fg = _bubbleFg(context, isSent, failed);
+    final color = isSent && !failed ? fg.withValues(alpha: 0.65) : context.textHintColor;
     Widget? mark;
     if (isSent) {
       switch (message.delivery) {
@@ -404,13 +473,13 @@ class _ChatDetailViewState extends State<ChatDetailView> {
           mark = Icon(Icons.access_time, size: 12, color: color);
           break;
         case MessageDelivery.failed:
-          mark = const Icon(Icons.error_outline, size: 13, color: Colors.white);
+          mark = Icon(Icons.error_outline, size: 13, color: Colors.red.shade700);
           break;
         case MessageDelivery.sent:
           final other = chatController.otherParticipantId;
           final read = other != null && message.readBy.contains(other);
           mark = Icon(read ? Icons.done_all : Icons.done,
-              size: 14, color: read ? Colors.lightBlueAccent.shade100 : color);
+              size: 14, color: read ? fg : color);
           break;
       }
     }
@@ -459,62 +528,62 @@ class _ChatDetailViewState extends State<ChatDetailView> {
     );
   }
 
-  Widget _buildTextMessage(BuildContext context, ChatMessage message, bool isSent) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: _bubbleDecoration(context, isSent,
-          failed: message.delivery == MessageDelivery.failed),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(
-              message.content ?? '',
-              style: TextStyle(
-                color: isSent ? Colors.white : context.textPrimaryColor,
-                fontSize: 14,
-                height: 1.4,
-              ),
+  Widget _buildTextMessage(BuildContext context, ChatMessage message, bool isSent,
+      {bool tail = true}) {
+    final failed = message.delivery == MessageDelivery.failed;
+    final fg = _bubbleFg(context, isSent, failed);
+    final text = message.content ?? '';
+    return GestureDetector(
+      onLongPress: text.isEmpty
+          ? null
+          : () async {
+              await Clipboard.setData(ClipboardData(text: text));
+              AppFeedback.info('chat_copied'.tr);
+            },
+      child: Container(
+        // Shrink-wraps short messages; long ones wrap at the max width.
+        constraints: BoxConstraints(maxWidth: _bubbleMaxWidth(context)),
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 6),
+        decoration: _bubbleDecoration(context, isSent, failed: failed, tail: tail),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            _LinkedText(
+              text: text,
+              style: TextStyle(color: fg, fontSize: 14.5, height: 1.35),
+              linkColor: isSent && !failed ? AppColors.onPrimary : Colors.blue.shade700,
             ),
-          ),
-          if (message.masked)
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Padding(
+            if (message.masked)
+              Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
                   'chat_masked_notice'.tr,
                   style: TextStyle(
-                    color: isSent ? Colors.white70 : context.textHintColor,
+                    color: fg.withValues(alpha: 0.7),
                     fontSize: 10,
                     fontStyle: FontStyle.italic,
                   ),
                 ),
               ),
-            ),
-          const SizedBox(height: 4),
-          _buildMeta(context, message, isSent),
-        ],
+            const SizedBox(height: 2),
+            _buildMeta(context, message, isSent),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildImageMessage(BuildContext context, ChatMessage message, bool isSent) {
+  Widget _buildImageMessage(BuildContext context, ChatMessage message, bool isSent,
+      {bool tail = true}) {
     final remote = message.images;
     final local = message.localFiles;
     if (remote.isEmpty && local.isEmpty) return const SizedBox.shrink();
 
     return Container(
       padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: message.delivery == MessageDelivery.failed
-            ? Colors.red.withValues(alpha: 0.55)
-            : isSent
-                ? AppColors.primary.withValues(alpha: 0.85)
-                : context.inputFillLight,
-        borderRadius: BorderRadius.circular(16),
-      ),
+      decoration: _bubbleDecoration(context, isSent,
+          failed: message.delivery == MessageDelivery.failed, tail: tail),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
@@ -635,18 +704,13 @@ class _ChatDetailViewState extends State<ChatDetailView> {
     );
   }
 
-  Widget _buildVideoMessage(BuildContext context, ChatMessage message, bool isSent) {
+  Widget _buildVideoMessage(BuildContext context, ChatMessage message, bool isSent,
+      {bool tail = true}) {
     final isLocal = (message.video ?? '').isEmpty;
     return Container(
       padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: message.delivery == MessageDelivery.failed
-            ? Colors.red.withValues(alpha: 0.55)
-            : isSent
-                ? AppColors.primary.withValues(alpha: 0.85)
-                : context.inputFillLight,
-        borderRadius: BorderRadius.circular(16),
-      ),
+      decoration: _bubbleDecoration(context, isSent,
+          failed: message.delivery == MessageDelivery.failed, tail: tail),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
@@ -760,56 +824,76 @@ class _ChatDetailViewState extends State<ChatDetailView> {
         ],
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
+          // One "+" for photos, video and (helpers) offers keeps the bar uncluttered.
           IconButton(
-            icon: const Icon(Icons.image_outlined, color: AppColors.primary),
+            tooltip: 'ui_choose_from_gallery'.tr,
+            icon: const Icon(Icons.add_circle_outline, color: AppColors.onPrimary, size: 28),
             onPressed: _showMediaOptions,
           ),
-          IconButton(
-            icon: const Icon(Icons.sentiment_satisfied_alt_outlined, color: AppColors.primary),
-            onPressed: () => _showEmojiPicker(context),
-          ),
-          // Offers are sent by helpers only
-          if (Get.find<RoleService>().isHelper)
-            IconButton(
-              icon: const Icon(Icons.local_offer_outlined, color: AppColors.primary),
-              onPressed: _showOfferForm,
-            ),
-          const SizedBox(width: 4),
           Expanded(
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsetsDirectional.only(start: 16, end: 4),
               decoration: BoxDecoration(
                 color: context.inputFillLight,
                 borderRadius: BorderRadius.circular(24),
               ),
-              child: TextField(
-                controller: chatController.messageController,
-                onChanged: chatController.onTextChanged,
-                style: TextStyle(color: context.textPrimaryColor),
-                maxLines: 4,
-                minLines: 1,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  hintText: 'label_type_message'.tr,
-                  hintStyle: TextStyle(color: context.textHintColor),
-                  border: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 10),
-                ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: chatController.messageController,
+                      onChanged: chatController.onTextChanged,
+                      style: TextStyle(color: context.textPrimaryColor),
+                      maxLines: 4,
+                      minLines: 1,
+                      textCapitalization: TextCapitalization.sentences,
+                      decoration: InputDecoration(
+                        hintText: 'label_type_message'.tr,
+                        hintStyle: TextStyle(color: context.textHintColor),
+                        border: InputBorder.none,
+                        contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    icon: Icon(Icons.sentiment_satisfied_alt_outlined,
+                        color: context.textHintColor),
+                    onPressed: () => _showEmojiPicker(context),
+                  ),
+                ],
               ),
             ),
           ),
           const SizedBox(width: 8),
-          GestureDetector(
-            onTap: chatController.sendTextMessage,
-            child: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: const BoxDecoration(
-                color: AppColors.primary,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(Icons.send, color: Colors.white, size: 20),
-            ),
+          // Greyed out until there is something to send.
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: chatController.messageController,
+            builder: (context, value, _) {
+              final canSend = value.text.trim().isNotEmpty;
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 2),
+                child: GestureDetector(
+                  onTap: canSend ? chatController.sendTextMessage : null,
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 150),
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: canSend ? AppColors.primary : context.inputFillLight,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.send_rounded,
+                      color: canSend ? AppColors.onPrimary : context.textHintColor,
+                      size: 20,
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
         ],
       ),
@@ -861,6 +945,16 @@ class _ChatDetailViewState extends State<ChatDetailView> {
                 await _pickAndSendVideo();
               },
             ),
+            // Offers are sent by helpers only
+            if (Get.find<RoleService>().isHelper)
+              ListTile(
+                leading: const Icon(Icons.local_offer_outlined, color: AppColors.primary),
+                title: Text('ui_custom_service_offer'.tr),
+                onTap: () {
+                  Navigator.pop(context);
+                  _showOfferForm();
+                },
+              ),
           ],
         ),
       ),
@@ -964,6 +1058,71 @@ class _ChatDetailViewState extends State<ChatDetailView> {
 
   bool _isSameDay(DateTime a, DateTime b) {
     return a.year == b.year && a.month == b.month && a.day == b.day;
+  }
+}
+
+/// Message text where web addresses can be tapped.
+class _LinkedText extends StatefulWidget {
+  const _LinkedText({required this.text, required this.style, required this.linkColor});
+
+  final String text;
+  final TextStyle style;
+  final Color linkColor;
+
+  @override
+  State<_LinkedText> createState() => _LinkedTextState();
+}
+
+class _LinkedTextState extends State<_LinkedText> {
+  static final RegExp _url = RegExp(r'(https?://[^\s]+|www\.[^\s]+)', caseSensitive: false);
+  final List<TapGestureRecognizer> _recognizers = [];
+
+  void _disposeRecognizers() {
+    for (final r in _recognizers) {
+      r.dispose();
+    }
+    _recognizers.clear();
+  }
+
+  @override
+  void dispose() {
+    _disposeRecognizers();
+    super.dispose();
+  }
+
+  Future<void> _open(String raw) async {
+    // Trailing punctuation is not part of the address.
+    final clean = raw.replaceAll(RegExp(r'[.,;:!?)]+$'), '');
+    final uri = Uri.tryParse(clean.toLowerCase().startsWith('http') ? clean : 'https://$clean');
+    if (uri == null) return;
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {}
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _disposeRecognizers();
+    final spans = <InlineSpan>[];
+    var last = 0;
+    for (final m in _url.allMatches(widget.text)) {
+      if (m.start > last) spans.add(TextSpan(text: widget.text.substring(last, m.start)));
+      final link = m.group(0)!;
+      final recognizer = TapGestureRecognizer()..onTap = () => _open(link);
+      _recognizers.add(recognizer);
+      spans.add(TextSpan(
+        text: link,
+        recognizer: recognizer,
+        style: TextStyle(
+          color: widget.linkColor,
+          decoration: TextDecoration.underline,
+          decorationColor: widget.linkColor,
+        ),
+      ));
+      last = m.end;
+    }
+    if (last < widget.text.length) spans.add(TextSpan(text: widget.text.substring(last)));
+    return Text.rich(TextSpan(style: widget.style, children: spans));
   }
 }
 

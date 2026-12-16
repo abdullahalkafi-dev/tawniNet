@@ -129,9 +129,17 @@ void main() async {
         // Make pull-to-refresh work with touch + mouse (emulator/desktop)
         // and with short lists / TabBarView children.
         builder: (context, child) {
-          return ScrollConfiguration(
-            behavior: const AppScrollBehavior(),
-            child: child ?? const SizedBox.shrink(),
+          // Respect the phone's font size, but not beyond 130%: the layouts are
+          // fixed-height cards and overflow ("RIGHT OVERFLOWED BY…") past that.
+          final mq = MediaQuery.of(context);
+          return MediaQuery(
+            data: mq.copyWith(
+              textScaler: mq.textScaler.clamp(maxScaleFactor: 1.3),
+            ),
+            child: ScrollConfiguration(
+              behavior: const AppScrollBehavior(),
+              child: child ?? const SizedBox.shrink(),
+            ),
           );
         },
       ),

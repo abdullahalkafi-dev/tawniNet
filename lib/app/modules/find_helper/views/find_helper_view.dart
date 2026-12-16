@@ -239,7 +239,7 @@ class FindHelperView extends GetView<FindHelperController> {
                     label: Text('find_widen_search'.tr),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
-                      foregroundColor: Colors.white,
+                      foregroundColor: AppColors.onPrimary,
                     ),
                   ),
                 ],
@@ -372,7 +372,7 @@ class FindHelperView extends GetView<FindHelperController> {
                     onPressed: () => controller.chatWithHelper(helper),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
-                      foregroundColor: Colors.white,
+                      foregroundColor: AppColors.onPrimary,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),

@@ -21,8 +21,12 @@ class ApplicationPendingView extends GetView<ApplyHelperController> {
           final isAppeal = user?.helperApplicationStatus == 'pending_appeal' ||
               user?.appealStatus == 'pending';
 
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 30),
+          return LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 30),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: IntrinsicHeight(
             child: Column(
               children: [
                 const Spacer(flex: 2),
@@ -140,6 +144,9 @@ class ApplicationPendingView extends GetView<ApplyHelperController> {
                 ),
                 const SizedBox(height: 30),
               ],
+            ),
+                ),
+              ),
             ),
           );
         }),

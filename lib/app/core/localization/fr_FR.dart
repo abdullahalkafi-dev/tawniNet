@@ -465,8 +465,7 @@ const Map<String, String> frFR = {
 
   // ─── Helper Profile Tab ────────────────────────────────
   "helper_earning": "Gains",
-  "helper_buy_connects": "Acheter des Connects",
-
+  "helper_buy_connects": "Recharger le portefeuille",
   // ─── Earning ───────────────────────────────────────────
   "earning_title": "Gains",
   "earning_revenue": "Revenus",
@@ -495,18 +494,18 @@ const Map<String, String> frFR = {
   "earning_total": "Gains totaux",
 
   // ─── Connects ──────────────────────────────────────────
-  "connects_title": "Connects",
+  "connects_title": "Portefeuille",
   "connects_balance": "Solde disponible ",
   "connects_view_details": "Voir les détails",
-  "connects_buy": "Acheter des Connects",
-  "connects_no_history": "Aucune transaction de Connects.",
+  "connects_buy": "Recharger le portefeuille",
+  "connects_no_history": "Aucune transaction du portefeuille.",
   "connects_recharge_history": "Historique des recharges",
   "connects_recharge": "Recharge du portefeuille",
   "connects_no_recharges": "Aucune recharge pour le moment.",
   "connects_my_balance": "Mon solde",
-  "connects_select_amount": "Choisissez le montant à acheter",
-  "connects_new_balance": "Votre nouveau solde de Connects sera de",
-  "connects_purchased": "Connects achetés avec succès",
+  "connects_select_amount": "Choisissez le montant à ajouter",
+  "connects_new_balance": "Votre nouveau solde sera de",
+  "connects_purchased": "Portefeuille rechargé avec succès",
   "connects_success": "Succès",
 
   // ─── Add Card ──────────────────────────────────────────
@@ -668,7 +667,7 @@ const Map<String, String> frFR = {
   "ui_support_is_unavailable_right_now": "Le support est indisponible pour le moment.",
   "ui_no_helpers_found_in_this_category": "Aucun aide dans cette catégorie",
   "ui_payment_failed": "Échec du paiement",
-  "ui_you_can_try_again_later_from_buy": "Vous pourrez réessayer plus tard depuis « Acheter des Connects » ou « Mes réservations ».",
+  "ui_you_can_try_again_later_from_buy": "Vous pourrez réessayer plus tard depuis le Portefeuille ou Mes réservations.",
   "ui_payment_cancelled": "Paiement annulé",
   "ui_could_not_update_payment": "Impossible de mettre à jour le paiement",
   "ui_cancel_payment": "Annuler le paiement ?",
@@ -900,7 +899,7 @@ const Map<String, String> frFR = {
   "ui_service_payment": "Paiement du service",
   "ui_payment_failed_please_try_again": "Le paiement a échoué. Veuillez réessayer.",
   "ui_checkout_closed_payment_was_not_completed": "Page de paiement fermée. Le paiement n'a pas été effectué.",
-  "ui_your_wallet_will_not_be_charged_you": "Votre portefeuille ne sera pas débité. Vous pourrez acheter des Connects plus tard.",
+  "ui_your_wallet_will_not_be_charged_you": "Votre portefeuille ne sera pas débité. Vous pourrez le recharger plus tard.",
   "ui_you_can_complete_this_payment_later_from": "Vous pourrez finaliser ce paiement plus tard depuis « Mes réservations ».",
   "ui_verification_was_not_approved": "La vérification n'a pas été approuvée",
   "ui_your_review_appeal_has_been_submitted_to": "Votre demande de réexamen a été transmise à l'équipe conformité. Nous vous informerons dès qu'une décision sera prise.",
@@ -993,4 +992,7 @@ const Map<String, String> frFR = {
   "ui_failed_to_upload_some_images": "Échec du téléchargement de @failed image(s) sur @total.",
   "ui_max_images_allowed": "@max images maximum",
   "ui_failed_to_upload_some_images_retry": "Échec du téléchargement de @failed image(s) sur @total. Retirez les photos en échec ou réessayez.",
+  "chat_copied": "Message copié",
+  "label_work_samples": "Réalisations",
+  "ui_no_work_samples_yet": "Aucune réalisation ajoutée pour le moment",
 };

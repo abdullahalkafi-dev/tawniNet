@@ -260,8 +260,8 @@ class _SupportTicketListViewState extends State<SupportTicketListView> {
                       },
                 style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
                 child: busy.value
-                    ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                    : Text('btn_submit'.tr, style: const TextStyle(color: Colors.white)),
+                    ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.onPrimary))
+                    : Text('btn_submit'.tr, style: TextStyle(color: AppColors.onPrimary)),
               )),
         ],
       ),
@@ -303,7 +303,7 @@ class _SupportTicketListViewState extends State<SupportTicketListView> {
       floatingActionButton: FloatingActionButton(
         onPressed: _showNewTicketDialog,
         backgroundColor: AppColors.primary,
-        child: const Icon(Icons.add, color: Colors.white),
+        child: Icon(Icons.add, color: AppColors.onPrimary),
       ),
       body: Obx(() {
         if (_controller.isLoading.value && _controller.tickets.isEmpty) {

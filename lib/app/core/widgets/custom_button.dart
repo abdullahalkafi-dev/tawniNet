@@ -85,7 +85,7 @@ class CustomButton extends StatelessWidget {
                 width: 24,
                 height: 24,
                 child: CircularProgressIndicator(
-                  color: Colors.white,
+                  color: AppColors.onPrimary,
                   strokeWidth: 2.5,
                 ),
               )
@@ -100,7 +100,7 @@ class CustomButton extends StatelessWidget {
                     child: Text(
                       text,
                       style: AppStyles.buttonText.copyWith(
-                        color: textColor ?? Colors.white,
+                        color: textColor ?? AppColors.onPrimary,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),

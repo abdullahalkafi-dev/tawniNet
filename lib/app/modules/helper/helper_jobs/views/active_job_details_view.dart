@@ -376,10 +376,10 @@ class _ActiveJobDetailsViewState extends State<ActiveJobDetailsView> {
             height: 50,
             child: ElevatedButton.icon(
               onPressed: _openLiveMap,
-              icon: const Icon(Icons.map_outlined, color: Colors.white, size: 20),
+              icon: Icon(Icons.map_outlined, color: AppColors.onPrimary, size: 20),
               label: Text(
                 'ui_live_map'.tr,
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
+                style: TextStyle(color: AppColors.onPrimary, fontWeight: FontWeight.bold, fontSize: 14),
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
@@ -424,10 +424,10 @@ class _ActiveJobDetailsViewState extends State<ActiveJobDetailsView> {
                     height: 18,
                     child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                   )
-                : Icon(icon ?? Icons.check, color: Colors.white, size: 20),
+                : Icon(icon ?? Icons.check, color: AppColors.onPrimary, size: 20),
             label: Text(label,
                 style: const TextStyle(
-                    color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15)),
+                    color: AppColors.onPrimary, fontWeight: FontWeight.bold, fontSize: 15)),
             style: ElevatedButton.styleFrom(
               backgroundColor: color ?? AppColors.primary,
               elevation: 0,

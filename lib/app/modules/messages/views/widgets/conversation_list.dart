@@ -202,7 +202,7 @@ class ConversationList extends StatelessWidget {
                 child: Text(
                   chat.unreadCount > 99 ? '99+' : '${chat.unreadCount}',
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.onPrimary,
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                   ),

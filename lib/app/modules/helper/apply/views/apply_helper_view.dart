@@ -487,7 +487,7 @@ class ApplyHelperView extends GetView<ApplyHelperController> {
                       color: AppColors.primary,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.camera_alt, color: Colors.white, size: 16),
+                    child: Icon(Icons.camera_alt, color: AppColors.onPrimary, size: 16),
                   ),
                 ),
               ],

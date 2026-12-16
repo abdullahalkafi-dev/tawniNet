@@ -130,7 +130,11 @@ class _HelperPublicProfileViewState extends State<HelperPublicProfileView> {
             ),
             child: Text(
               isAvailable ? 'public_available'.tr : 'public_unavailable'.tr,
-              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
+              style: TextStyle(
+                color: isAvailable ? AppColors.onPrimary : Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 14,
+              ),
             ),
           ),
         ),
@@ -196,7 +200,7 @@ class _HelperPublicProfileViewState extends State<HelperPublicProfileView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('label_photos'.tr, style: AppStyles.h2Of(context).copyWith(fontSize: 18)),
+        Text('label_work_samples'.tr, style: AppStyles.h2Of(context).copyWith(fontSize: 18)),
         const SizedBox(height: 12),
         if (photoUrls.isEmpty)
           Container(
@@ -207,7 +211,7 @@ class _HelperPublicProfileViewState extends State<HelperPublicProfileView> {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Center(
-              child: Text('ui_no_photos_added_yet'.tr, style: TextStyle(color: context.textHintColor)),
+              child: Text('ui_no_work_samples_yet'.tr, style: TextStyle(color: context.textHintColor)),
             ),
           )
         else

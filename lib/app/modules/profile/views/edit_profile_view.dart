@@ -358,7 +358,7 @@ class _EditProfileViewState extends State<EditProfileView> {
                 Navigator.pop(dialogCtx);
               },
               style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
-              child: Text('btn_save'.tr, style: const TextStyle(color: Colors.white)),
+              child: Text('btn_save'.tr, style: TextStyle(color: AppColors.onPrimary)),
             ),
           ],
         ),

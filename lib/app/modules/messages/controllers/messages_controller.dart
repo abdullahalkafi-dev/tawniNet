@@ -103,6 +103,7 @@ class MessagesController extends GetxController {
     hasLoadedOnce.value = false;
     loadFailed.value = false;
     activeConversationId = null;
+    _readAt.clear();
   }
 
   void _setupPresenceListener() {
@@ -160,9 +161,14 @@ class MessagesController extends GetxController {
     conversations.insert(0, updated);
   }
 
+  /// When each thread was last read on this device. A list request that started
+  /// before that moment may still carry the old unread count; see [fetchConversations].
+  final Map<String, DateTime> _readAt = {};
+
   /// Zero local unread after the user opens a thread (server already marked read).
   void markConversationReadLocally(String conversationId) {
     if (conversationId.isEmpty) return;
+    _readAt[conversationId] = DateTime.now();
     final idx = conversations.indexWhere((c) => c.id == conversationId);
     if (idx == -1) return;
     final conv = conversations[idx];
@@ -210,6 +216,7 @@ class MessagesController extends GetxController {
     if (!_authService.isLoggedIn.value) return;
     if (_fetching) return;
     _fetching = true;
+    final startedAt = DateTime.now();
     if (!hasLoadedOnce.value) isLoading.value = true;
     try {
       final response = await _api.get<List<ChatConversation>>(
@@ -229,9 +236,19 @@ class MessagesController extends GetxController {
         final fresh = response.data!;
         // The conversation being read stays at zero even if the list was loaded a moment earlier.
         final open = activeConversationId;
-        final fixed = open == null
-            ? fresh
-            : fresh.map((c) => c.id == open ? c.copyWith(unreadCount: 0) : c).toList();
+        final fixed = fresh.map((c) {
+          if (c.id == open) return c.copyWith(unreadCount: 0);
+          // Read while this request was in flight: its answer predates the read,
+          // so a count it still carries is stale (unless a newer message exists).
+          final readAt = _readAt[c.id];
+          if (c.unreadCount > 0 &&
+              readAt != null &&
+              readAt.isAfter(startedAt) &&
+              !c.lastMessageAt.isAfter(readAt)) {
+            return c.copyWith(unreadCount: 0);
+          }
+          return c;
+        }).toList();
         conversations.assignAll(fixed);
         for (final c in fixed) {
           final id = c.otherParticipant?.id ?? '';
@@ -252,6 +269,14 @@ class MessagesController extends GetxController {
       _fetching = false;
       if (!isClosed) isLoading.value = false;
     }
+  }
+
+  /// Re-sync the inbox a moment after leaving a thread, once the server has
+  /// recorded the read, so the badges can never stay stale.
+  void refreshSoon() {
+    Future<void>.delayed(const Duration(milliseconds: 800), () {
+      if (!isClosed) fetchConversations();
+    });
   }
 
   /// Refresh conversations (pull-to-refresh).

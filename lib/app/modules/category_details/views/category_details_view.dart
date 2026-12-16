@@ -287,7 +287,7 @@ class _CategoryDetailsViewState extends State<CategoryDetailsView> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       backgroundColor: AppColors.primary,
-                      foregroundColor: Colors.white,
+                      foregroundColor: AppColors.onPrimary,
                     ),
                     child: Text(
                       'btn_chat'.tr,

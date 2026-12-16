@@ -224,7 +224,9 @@ class PopularServicesView extends GetView<HomeController> {
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                '${service.rating}(${service.reviews})',
+                                (num.tryParse('${service.reviews}') ?? 0) <= 0
+                                    ? 'rating_new'.tr
+                                    : '${service.rating}(${service.reviews})',
                                 style: TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
@@ -245,11 +247,15 @@ class PopularServicesView extends GetView<HomeController> {
                           color: AppColors.primary.withValues(alpha: 0.8),
                         ),
                         const SizedBox(width: 6),
-                        Text(
-                          service.category,
-                          style: AppStyles.bodyMedium.copyWith(
-                            fontSize: 12,
-                            color: context.textSecondaryColor,
+                        Flexible(
+                          child: Text(
+                            service.category,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppStyles.bodyMedium.copyWith(
+                              fontSize: 12,
+                              color: context.textSecondaryColor,
+                            ),
                           ),
                         ),
                       ],
@@ -323,7 +329,7 @@ class PopularServicesView extends GetView<HomeController> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       backgroundColor: AppColors.primary,
-                      foregroundColor: Colors.white,
+                      foregroundColor: AppColors.onPrimary,
                     ),
                     child: Text(
                       'btn_chat'.tr,
